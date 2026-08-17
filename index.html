@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleta do Conhecimento IEEE RIW</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css?family=Space+Grotesk:wght@500;600;700&family=Inter:wgh t@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --azul-ieee: #0072CE;
+            --azul-ieee-escuro: #00457C;
+            --verde-iff:#2E8857;
+            --roxo-riw:#7B2FBE;
+            --amarelo-rio:#FFC72C;
+            --vermelho-tech: #E4002B;
+            --bg-fundo:#020c1b;
+            --bg-painel:#071b34;
+            --bg-painel-2:#0b2647;
+            --linha:rgba(0,150,255,.18);
+            --texto:#eaf3ff;
+            --texto-fraco:#8fb2d9;
+            --raio-wheel:250px;
+        }
+        
+        *{box-sizing: border-box; margin:0; padding:0;}
+        
+        body{
+            min-height:100vh;
+            font-family: 'Inter', sans-serif;
+            color:var(--texto);
+            background:
+                radial-gradient(circle at 15% 10%, rgba(0,114,206,.25), transparent 45%),
+                radial-radient(circle at 85% 90%, rgba(123,47,190,.20), transparent 45%),
+                var(--fundo);
+            overflow-x:hidden;
+            position:relative;
+        }
+        
+        body::before{
+            content:"";
+            position:fixed; inset:0;
+            background-image:
+                linear-gradient(var(--linha) 1px, transparent 1px),
+                linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+            background-size:42px 42px;
+            mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+            pointer-events:none;
+            z-index:0;
+        }
+        
+        .cena{
+            position:relative;
+            z-index:1;
+            max-width:1180px;
+            margin:0 auto;
+            padding: 28px 20px 60px;
+        }
+
+        /*........FAIXA INSTITUCIONAL (IFF + Rio Innovation Week)........*/
+        .faixa-institucional{
+            width:100%;
+            background: #1A192D;
+            display: flex;
+            align-items:center;
+            justify-content: space-between;
+            gap:18px;
+            padding:0 clamp (16px, 4vw, 48px);
+            position:relative;
+            z-index:2;
+        }
+        
+        .faixa-institucional img.identidade-topo{
+            display:block;
+            width:100%;
+            max-width:640px;
+            height:auto;
+        }
+        
+        .faixa-institucional .logo-ramo{
+            height:74px;
+            width:74px;
+            border-radius: 50%;
+            flex-shrink:0;
+            object-fit:contain;
+            background:#1A192D;
+        }
+        
+        @media (max-width:640px){
+            .faixa-institucional{ flex-direction: column; padding: 14px clamp(16px, 4vw, 48px) 10px; gap:10px;}
+            .faixa-institucional .logo-ramo{ height:56px; width:56px; align-self:flex-end;}
+        }
+        
+        header{
+            display: flex;
+            align-items:center;
+            justify-content: space-between;
+            gap:24px;
+            flex-wrap:wrap;
+            padding-bottom: 22px;
+            border-bottom:1px solid var(--linha);
+            margin-bottom:34px;
+        }
+        
+        .marca{ display: flex; align-items:center; gap:16px; }
+        
+        .titulos{ display: flex; flex-direction: column; gap:2px; }
+        .eyebrow{
+            font-family: 'Space Grotesk', sans-serif;
+            font-size:12px;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--azul-ieee);
+            font-weight:600;
+        }
+
+        h1{
+            font-family: 'Space Grotesk', sans-serif;
+            font-size:clamp(22px,3.4vw, 32px);
+            font-weight:700;
+            letter-spacing:-.01em;
+        }
+
+        .subtitulo{ color:var(--texto-fraco); font-size:14px; margin-top:2px;}
+        
+        .selo-evento{
+            font-family: 'Space Grotesk', sans-serif;
+            font-size:120px;
+            letter-spacing: .08em;
+            color:var(--texto-fraco);
+            border:1px solid var(--linha);
+            padding: 8px 14px;
+            border-radius:999px;
+            background:rgba(255,255,255,.02);
+            white-space:nowrap;
+        }
+        
+        .selo-evento b{ color:var(--texto); }
+        
+        main{
+            display:grid;
+            grid-template-columns:1fr 380px;
+            gap: 44px;
+            align-items:start;
+        }
+        @media (max-width:920px){ main{ grid-template-columns:ifr; } }
+        
+        .palco-roleta{ display: flex; flex-direction:column; align-items:center; gap:26px; }
+        
+        .moldura-wheel{
+            position:relative;
+            width:calc(var(--raio-wheel) * 2 + 40px);
+            height:calc(var(--raio-wheel)* 2 + 40px);
+            display: flex; align-items:center; justify-content:center;
+        }
+        
+        .ponteiro{
+            position:absolute; top: -6px; left:50%; transform: translatex(-50%);
+            width:0; height:0;
+            border-left:15px solid transparent;
+            border-right:16px solid transparent;
+            border-top:38px solid #fff;
+            filter:drop-shadow(8 3px 6px rgba(0,0,0,.5));
+            z-index:5;
+        }
+        
+        .ponteiro::after{
+            content:""; position:absolute; top:-38px; left:-16px;
+            width:32px; height:32px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff, #cfe6ff 60%, var(--azul-ieee));
+            box-shadow:0 8 18px rgba(0,150,255,.7);
+            z-index:-1;
+        }
+        
+        .aro{
+            position:absolute; inset:0; border-radius: 50%; padding:14px;
+            background:conic-gradient(from edeg,
+            var(--azul-ieee), var(--verde-iff), var(--roxo-riw), var(--amarelo-rio), var(--vermelho-tech), var(--azul-ieee));
+            box-shadow:e ee 1x rgba(255,255,255, 06), 0 20px 60px -10px rgba(0,114,286, 45);
+        }
+        
+        .wheel-wrap{ position:relative; width:100%; height:100%; border-radius: 50%; background: var(--bg-fundo); overflow:hidden; }
+        
+        #wheel{
+            position:absolute; inset:0; border-radius:50%;
+            transition:transform 5.5s cubic-bezier(.12,.72,14,1);
+            box-shadow:inset e e e 2px rgba(255,255,255,.08);
+        }
+        
+        .cubo-central{
+            position:absolute; width:104px; height:104px; border-radius:50%;
+            background:radial-gradient(circle at 35% 30%, #ed2f56, #041224 78%);
+            border: 3px solid rgba(255,255,255,.14);
+            display: flex; align-items:center; justify-content:center;
+            z-index:4;
+            box-shadow:0 0 30px rgba(0,114.206..55);
+            overflow:hidden;
+            cursor:pointer;
+            transition:transform.15s, box-shadow .155;
+        }
+        
+        .cubo-central:hover{ transform: scale(1.04); box-shadow:0 0 38px rgba(0,114,206,.75); }
+        
+        .cubo-central img{ width:100%; height:100%; object-fit:contain; padding:10px; }
+        
+        .cubo-central.marca-central{
+            font-family: 'Space Grotesk', sans-serif; font-weight:700; font-size:12px;
+            letter-spacing:.05em; color:var(--texto-fraço); text-align:center; padding: 8px;
+        }
+        
+        #btn-girar{
+            font-family: 'Space Grotesk', sans-serif; font-weight:700; font-size:17px; letter-spacing:.02em;
+            color:#fff;
+            background: linear-gradient(135deg, var(--azul-ieee), var(--azul-ieee-escuro));
+            border:none; padding:16px 46px; border-radius: 999px; cursor:pointer;
+            box-shadow:0 10px 30px 6px rgba(0,114,206,.6);
+            transition:transform.15s, box-shadow 155, filter .15s;
+        }
+        
+        #btn-girar:hover{ transform: translateY(-2px); box-shadow:0 14px 34px 6px rgba(0,114,206,75); }
+        #btn-girar:active{ transform: translateY(8); }
+        #btn-girar:disabled{ filter:grayscale(.5) brightness(.7); cursor:not-allowed; transform:none; }
+        
+        .dica{ font-size:13px; color: var(--texto-fraco); text-align:center; max-width:320px; }
+        
+        .painel-categorias{
+            background: linear-gradient(isedeg, var(--bg-painel), var(--bg-painel-2));
+            border: 1px solid var(--linha); border-radius: 20px; padding:24px;
+            display: flex; flex-direction:column; gap:16px;
+        }
+        
+        .painel-categorias h2{
+            font-family: 'Space Grotesk', sans-serif; font-size:15px; text-transform:uppercase;
+            letter-spacing:.1em; color:var(--texto-fraco); margin-bottom:4px;
+        }
+        
+        .item-categoria{
+            display: flex; align-items:center; gap: 12px; padding:12px 14px; border-radius:12px;
+            background:rgba(255,255,255,.02); border:1px solid transparent;
+            transition:border-color .2s, background .2s;
+        }
+        
+        .item-categoria:hover{ background: rgba(255, 255, 255,.05); }
+        .ponto-cor{ width:14px; height:14px; border-radius:50%; flex-shrink:0; box-shadow:e e 18px currentColor; }
+        .item-categoria.txt strong{ display:block; font-size:14.5px; }
+        .item-categoria .txt span{ font-size:12px; color:var(--texto-fraco); }
+        
+        .contador-total{
+            margin-top:6px; font-size:12.5px; color:var(--texto-fraco);
+            border-top:1px solid var(--linha); padding-top:14px; text-align:center;
+        }
+        
+        .contador-total b{ color:var(--texto); }
+        
+        .overlay{
+            position:fixed; inset:0; background:rgba(1,6,16,.72); backdrop-filter:blur(6px);
+            display: flex; align-items:center; justify-content:center; z-index:50;
+            opacity:e; pointer-events:none; transition:opacity 25s ease; padding:20px;
+        }
+        
+        .overlay.ativo{ opacity:1; pointer-events:all;}
+        
+        .cartao-resultado{
+            width:100%; max-width:520px; max-height:88vh; overflow-y:auto;
+            background: var(--bg-painel); border-radius: 24px; border:1px solid var(--linha);
+            padding:34px 30px 25px; position:relative;
+            transform: scale(.85) translateY(20px); opacity:0;
+            transition:transform 35s cubic-bezier(.2, 9, 25,1.2), opacity 3s ease;
+            box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6);
+        }
+
+        .overlay.ativo.cartao-resultado{ transform: scale(1) translatey(0); opacity:1;}
+
+        .faixa-categoria{
+            display:inline-flex; align-items:center; gap:8px;
+            letter-spacing:.06em; text-transform:uppercase;
+            font-family: 'Space Grotesk', sans-serif; font-weight:700; font-size:13px;
+            padding: 8px 16px; border-radius:999px; color:#04101f; margin-bottom:20px; 
+        }
+            
+        #texto-pergunta{
+            font-family: "Space Grotesk", sans-serif; font-size:clamp(18px, 2.4vw, 21px);
+            font-weight:600; line-height:1.4; margin-bottom:20px;
+        }
+        
+        #lista-opcoes{ display: flex; flex-direction:column; gap:10px; margin-bottom:22px;}
+        .opcao{
+            display: flex; align-items:center; gap:12px; text-align:left;
+            font-family: 'Inter', sans-serif; font-size:14.5px; font-weight:see; color:var(--texto);
+            background:rgba(255,255,255,83); border:1px solid var(--linha);
+            padding:13px 16px; border-radius:12px; cursor:pointer;
+            transition: background .18s, border-color .18s, transform .12s;
+        }   
+        .opcao:hover{ background:rgba(255,255,255, 07); transform: translatex(2px); }
+        .opcao .letra{
+            width:26px; height:26px; border-radius: 50%; flex-shrink:0;
+            background:rgba(255,255,255,.80); display: flex; align-items:center; justify-content:center;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size:12.5px;
+        }
+        
+        .opcao.correta{ background:rgba(16,139,87, 22); border-color:#268857; }
+        .opcao.correta .letra{background:#269857; color: #fff;}
+        .opcao.errada{background:rgba(228,0,43, 18); border-color:#e4002b;}
+        .opcao.errada .letra{ background:#e4002b; color: #fff;}
+        .opcao.desabilitada{cursor:default; pointer-events:none; opacity: .85;}
+        
+        .acoes-modal{display: flex; gap:12px;}
+        .acoes-modal button{
+            flex:1; font-family: 'Inter', sans-serif; font-weight:600; font-size:14.5px;
+            padding: 13px 16px; border-radius:12px; border:1}
+    </style>
+</head>
+<body>
+    <div class="faixa-institucional"> </div> tex
+    <div class="cena">
+        <header> </header>
+        <main></main>
+        <footer>Roleta interativa desenvolvida para o estande do IEEE na Rio Innovation Week</footer>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <script></script>
+</body>
+</html>
